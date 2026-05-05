@@ -1,0 +1,37 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "QB BookStore client catalog" [ref=e5] [cursor=pointer]:
+      - /url: "#/client/books"
+      - generic [ref=e6]: QB
+      - generic [ref=e7]:
+        - strong [ref=e8]: QB BookStore
+        - generic [ref=e9]: Nhà sách kỹ thuật chọn lọc
+    - navigation "Điều hướng khách hàng" [ref=e10]:
+      - link "Sách" [ref=e11] [cursor=pointer]:
+        - /url: "#/client/books"
+      - link "Đơn hàng" [ref=e41] [cursor=pointer]:
+        - /url: "#/client/orders"
+    - generic [ref=e12]:
+      - button "☀ Light" [ref=e13] [cursor=pointer]:
+        - generic [ref=e14]: ☀
+        - strong [ref=e15]: Light
+      - button "Demo User" [ref=e43] [cursor=pointer]
+  - main [ref=e17]:
+    - generic [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - paragraph [ref=e60]: Nhà sách trực tuyến
+          - heading "Marketplace sách cho nhiều nhu cầu đọc." [level=1] [ref=e61]
+          - paragraph [ref=e62]: Duyệt theo danh mục, khám phá sách nổi bật và lọc nhanh khi danh mục tăng trưởng.
+        - generic [ref=e63]:
+          - strong [ref=e64]: "0"
+          - text: đầu sách khả dụng
+      - generic [ref=e65]:
+        - searchbox "Tìm theo tên sách, tác giả, nhà xuất bản, tag..." [ref=e66]
+        - combobox [ref=e67]:
+          - option "Sắp xếp theo tên" [selected]
+          - option "Sắp xếp theo giá"
+          - option "Ngày xuất bản mới nhất"
+      - generic [ref=e68]: Đang tải danh mục...
+  - complementary "Giỏ hàng nổi" [ref=e39]:
+    - button "Giỏ hàng" [ref=e40] [cursor=pointer]
