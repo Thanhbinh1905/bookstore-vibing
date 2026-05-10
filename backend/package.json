@@ -6,7 +6,8 @@
     "start": "node ./bin/www",
     "devstart": "nodemon ./bin/www",
     "serverstart": "SET DEBUG=backend:* & npm run devstart",
-    "seed": "node ./scripts/seed.js"
+    "seed": "node ./scripts/seed.js",
+    "seed:verify": "node ./scripts/verify-seed.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

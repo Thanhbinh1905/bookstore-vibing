@@ -16,18 +16,18 @@ const cart = useCartStore();
     </RouterLink>
     <div class="book-card-content">
       <p class="book-category-label">{{ book.category || 'QB tuyển chọn' }}</p>
-      <h3>{{ book.title }}</h3>
+      <h3 class="book-card-title">{{ book.title }}</h3>
       <p class="book-author">{{ book.author }}</p>
     </div>
     <div v-if="book.tags?.length" class="tag-row">
       <span v-for="tag in book.tags.slice(0, 2)" :key="tag" class="tag-chip">{{ tag }}</span>
     </div>
     <div class="product-card-footer">
-      <div>
+      <div class="product-card-meta">
         <strong>{{ formatCurrency(book.price) }}</strong>
         <small>{{ Number(book.stock || 0) > 0 ? 'Còn hàng' : 'Liên hệ' }}</small>
       </div>
-      <button class="button primary-button" type="button" @click="cart.addBook(book)">Thêm vào giỏ</button>
+      <button class="button primary-button product-card-action" type="button" @click="cart.addBook(book)">Thêm vào giỏ</button>
     </div>
   </article>
 </template>

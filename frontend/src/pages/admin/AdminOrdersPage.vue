@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
+import AdminActionMenu from "../../components/admin/AdminActionMenu.vue";
 import AdminDataTable from "../../components/admin/AdminDataTable.vue";
 import { useAdminOperationsStore } from "../../stores/adminOperations";
 import { formatCurrency, formatDateTime, orderStatuses, statusLabel } from "../../utils/formatters";
@@ -28,7 +29,13 @@ const rows = computed(() => status.value === "All" ? operations.orders : operati
       <template #status="{ row }"><span class="status-chip">{{ statusLabel(row.status) }}</span></template>
       <template #totalMoney="{ row }">{{ formatCurrency(row.totalMoney) }}</template>
       <template #createdAt="{ row }">{{ formatDateTime(row.createdAt) }}</template>
-      <template #actions="{ row }"><RouterLink class="link-button" :to="`/admin/orders/${row.id}`">Chi tiết</RouterLink></template>
+      <template #actions="{ row }">
+        <AdminActionMenu label="Mở thao tác đơn hàng">
+          <template #default="{ close }">
+            <RouterLink :to="`/admin/orders/${row.id}`" @click="close()">Chi tiết</RouterLink>
+          </template>
+        </AdminActionMenu>
+      </template>
     </AdminDataTable>
   </section>
 </template>

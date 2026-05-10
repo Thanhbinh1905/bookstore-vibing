@@ -104,7 +104,7 @@ router.beforeEach((to) => {
   }
 
   if (to.meta.guestClient && clientAuth.isAuthenticated) {
-    return { name: "client-profile" };
+    return { name: "client-books" };
   }
 
   const requiredPermissions = to.matched.flatMap((record) => record.meta.permissions || []);

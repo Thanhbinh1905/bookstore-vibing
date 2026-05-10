@@ -70,7 +70,7 @@ function sortBy(key) {
           <td v-for="column in columns" :key="column.key" :data-label="column.label">
             <slot :name="column.key" :row="row">{{ row[column.key] }}</slot>
           </td>
-          <td v-if="$slots.actions" data-label="Thao tác"><slot name="actions" :row="row" /></td>
+          <td v-if="$slots.actions" class="admin-table-actions-cell" data-label="Thao tác"><slot name="actions" :row="row" /></td>
         </tr>
       </tbody>
     </table>

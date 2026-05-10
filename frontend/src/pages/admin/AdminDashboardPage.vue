@@ -8,10 +8,20 @@ import { formatCurrency, statusLabel } from "../../utils/formatters";
 const operations = useAdminOperationsStore();
 onMounted(() => operations.load());
 
-const endDate = ref(new Date().toISOString().slice(0, 10));
-const startDate = ref(new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10));
 const statuses = ["Pending", "Confirmed", "Shipping", "Completed", "Cancelled"];
 const dayInMs = 24 * 60 * 60 * 1000;
+
+function formatLocalDate(value) {
+  const date = new Date(value);
+  const year = date.getFullYear();
+  const month = `${date.getMonth() + 1}`.padStart(2, "0");
+  const day = `${date.getDate()}`.padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+const endDate = ref(formatLocalDate(new Date()));
+const startDate = ref(formatLocalDate(new Date(Date.now() - 29 * 24 * 60 * 60 * 1000)));
+const isInvalidDateRange = computed(() => startDate.value > endDate.value);
 
 function isInRange(value) {
   const time = new Date(value).getTime();
@@ -29,7 +39,7 @@ function isInPreviousRange(value) {
 }
 
 function dateKey(value) {
-  return new Date(value).toISOString().slice(0, 10);
+  return formatLocalDate(value);
 }
 
 function shortDate(value) {
@@ -50,9 +60,9 @@ function trendFor(current, previous, inverse = false) {
   return improved ? "up" : "down";
 }
 
-const filteredOrders = computed(() => operations.orders.filter((order) => isInRange(order.createdAt)));
+const filteredOrders = computed(() => (isInvalidDateRange.value ? [] : operations.orders.filter((order) => isInRange(order.createdAt))));
 const completedOrders = computed(() => filteredOrders.value.filter((order) => order.status === "Completed"));
-const previousOrders = computed(() => operations.orders.filter((order) => isInPreviousRange(order.createdAt)));
+const previousOrders = computed(() => (isInvalidDateRange.value ? [] : operations.orders.filter((order) => isInPreviousRange(order.createdAt))));
 const previousCompletedOrders = computed(() => previousOrders.value.filter((order) => order.status === "Completed"));
 const rangeRevenue = computed(() => completedOrders.value.reduce((sum, order) => sum + order.totalMoney, 0));
 const previousRevenue = computed(() => previousCompletedOrders.value.reduce((sum, order) => sum + order.totalMoney, 0));
@@ -62,7 +72,6 @@ const statusCounts = computed(() => statuses.map((status) => filteredOrders.valu
 const statusLabels = computed(() => statuses.map(statusLabel));
 const pendingOrders = computed(() => filteredOrders.value.filter((order) => order.status === "Pending").length);
 const previousPendingOrders = computed(() => previousOrders.value.filter((order) => order.status === "Pending").length);
-const hasLegacyMoney = computed(() => filteredOrders.value.some((order) => order.moneyScaleWarning));
 const topProducts = computed(() => {
   const totals = new Map();
   for (const order of completedOrders.value) {
@@ -115,14 +124,13 @@ const topProductValues = computed(() => topProducts.value.map((product) => produ
       <p>Theo dõi doanh thu, đơn hàng, khách hàng và sản phẩm bán chạy trong một khoảng thời gian thống nhất.</p>
     </div>
     <div class="catalog-toolbar">
-      <label>Từ ngày<input v-model="startDate" class="input" type="date" /></label>
-      <label>Đến ngày<input v-model="endDate" class="input" type="date" /></label>
+      <label>Từ ngày<input v-model="startDate" class="input" type="date" :max="endDate" /></label>
+      <label>Đến ngày<input v-model="endDate" class="input" type="date" :min="startDate" /></label>
     </div>
-    <div v-if="hasLegacyMoney" class="data-trust-banner" role="status">
-      Một số đơn hàng cũ dùng thang giá nhỏ. Hệ thống đã chuẩn hóa hiển thị về VND để báo cáo không còn các giá trị như 90₫.
-    </div>
+    <p v-if="isInvalidDateRange" class="error-text" role="alert">Khoảng ngày không hợp lệ. Vui lòng chọn ngày bắt đầu sớm hơn hoặc bằng ngày kết thúc.</p>
     <div class="dashboard-kpi-grid">
       <AdminMetricCard
+        class="dashboard-kpi-primary"
         label="Doanh thu trong kỳ"
         :value="formatCurrency(rangeRevenue)"
         :delta="compareText(rangeRevenue, previousRevenue)"

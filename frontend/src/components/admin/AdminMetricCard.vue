@@ -15,7 +15,7 @@ defineProps({
       <span>{{ label }}</span>
       <small v-if="delta" class="metric-delta" :class="[`metric-delta--${trend}`]">{{ delta }}</small>
     </div>
-    <strong>{{ value }}</strong>
+    <strong class="metric-value">{{ value }}</strong>
     <small class="metric-note">{{ note }}</small>
   </article>
 </template>

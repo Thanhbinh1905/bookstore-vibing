@@ -29,7 +29,7 @@ function useDemoAccount(account) {
 
 async function submit() {
   await auth.signIn(email.value, password.value);
-  router.push(route.query.redirect || "/client/profile");
+  router.push(route.query.redirect || "/client/books");
 }
 </script>
 
